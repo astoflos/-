@@ -148,6 +148,7 @@ const config = {
 		{ type: 'building', cmd: '伊甸园Eden.基金', desc: '公会金库', products: '', owner: 'ruo_xi' },
 		{ type: 'building', cmd: '伊甸梦想号', desc: '伊甸园梦想号大帆船，驶向未来和远方。', products: '', owner: 'BiliBili' },
 		{ type: 'building', cmd: '伊甸听潮阁', desc: '就是一个小阁楼。', products: '', owner: 'BiliBili' },
+		{ type: 'building', cmd: '伊甸大商场', desc: '伊甸园商场，主要销售低价建材。', products: '', owner: 'Galikfg' },
 
 		// ---- 公会资源 ----
 		{ type: 'private', cmd: 'Eden沼泽刷怪塔', desc: '沼泽刷怪塔', products: '红石粉、腐肉、骨头、萤石粉、线、黏液球、箭、蜘蛛眼、糖', owner: 'nan_chan' },
@@ -163,6 +164,8 @@ const config = {
 		{ type: 'private', cmd: 'op', desc: '猪灵交易塔', products: '黑曜石、哭泣黑曜石、黑石、灵魂沙、石英、奇怪的下界粘液、失水恶魂、下界砖等', owner: 'XIAOXINLI' },
 		{ type: 'private', cmd: 'qybnc', desc: '潜影贝农场', products: '潜影壳', owner: 'XIAOXINLI' },
 		{ type: 'private', cmd: 'sjc', desc: '猪人塔', products: '黑曜石、金块', owner: 'XIAOXINLI' },
+		{ type: 'private', cmd: 'Eden刷花机', desc: '染料农场', products: '全16色染料', owner: 'guoguo' },
+		{ type: 'private', cmd: 'thx', desc: '双模式凋零玫瑰农场', products: '凋零玫瑰、末影珍珠', owner: 'XIAOXINLI' },
 
 		// ---- 公益资源 ----
 		{ type: 'public', cmd: '大天尊.刷怪笼', desc: '刷怪笼农场', products: '皮革、烈焰棒、骨头、线、箭、蜘蛛眼', owner: '' },
@@ -339,13 +342,13 @@ const config = {
 	members: [
 		{
 			name: '楉曦', id: 'ruo_xi', role: '会长', color: '#7a66d6',
-			avatar: '/img/site/avatars/avatar-1.jpg', uid: 'E47382', joinDate: '2025-09-19',
+			avatar: '/img/site/avatars/avatar-1.jpg', uid: 'E47382', joinDate: '2026-09-19',
 			intro: '公会的第一块基石。',
 			quote: '做个普通却热烈的女孩，收集生活细碎的欢喜，把烦恼丢给晚风，永远做甜甜的自己。'
 		},
 		{
 			name: '果果', id: 'guoguo', role: '成员', color: '#e58fb6',
-			avatar: '/img/site/avatars/avatar-2.jpg', uid: 'E19064', joinDate: '2025-10-03',
+			avatar: '/img/site/avatars/avatar-2.jpg', uid: 'E19064', joinDate: '2026-10-03',
 			intro: '什么都会一点，有问题找他就对了。',
 			quote: '伊甸园最帅之人！！'
 		},
@@ -357,13 +360,13 @@ const config = {
 		},
 		{
 			name: '基米', id: 'BiliBili', role: '成员', color: '#63b3c3',
-			avatar: '/img/site/avatars/avatar-4.jpg', uid: 'E36049', joinDate: '2025-10-04',
+			avatar: '/img/site/avatars/avatar-4.jpg', uid: 'E36049', joinDate: '2026-10-04',
 			intro: '常驻夜猫子，最好的哈基米。',
 			quote: '这个人很懒，什么都没有说...'
 		},
 		{
 			name: '小奈', id: 'nan_chan', role: '成员', color: '#9d8cd8',
-			avatar: '/img/site/avatars/avatar-5.jpg', uid: 'E91628', joinDate: '2025-10-24',
+			avatar: '/img/site/avatars/avatar-5.jpg', uid: 'E91628', joinDate: '2026-10-24',
 			intro: '沼泽刷怪塔和菌类农场的主人，科技部中坚力量（如果有科技部）。',
 			quote: '这个人很懒，什么都没有说...'
 		},
@@ -405,37 +408,37 @@ const config = {
 		},
 		{
 			name: '帝君', id: 'WUyuuul', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-17.jpg', uid: 'E53602', joinDate: '2026-10-06',
+			avatar: '/img/site/avatars/avatar-12.jpg', uid: 'E53602', joinDate: '2026-10-06',
 			intro: '于纯净世界漫游，朝采山木，暮筑庭园，相逢即是缘分。',
 			quote: '山野为居，岁月从容。'
 		},
 		{
 			name: '楉夕', id: 'ruo_xiao_xi', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-12.jpg', uid: 'E92331', joinDate: '2026-10-04',
+			avatar: '/img/site/avatars/avatar-13.jpg', uid: 'E92331', joinDate: '2026-10-04',
 			intro: '楉曦的妹妹——还是姐姐？。',
 			quote: '效率至上，我就是最优解。'
 		},
 		{
 			name: 'ff', id: 'ffesyu', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-13.jpg', uid: 'E27652', joinDate: '2026-11-04',
+			avatar: '/img/site/avatars/avatar-14.jpg', uid: 'E27652', joinDate: '2026-11-04',
 			intro: '很悠闲，成天瞎逛，不知道干啥，有好玩事喊我一个。',
 			quote: '最彩笔。'
 		},
 		{
 			name: '小樱花', id: 'Ayaka', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-14.jpg', uid: 'E44682', joinDate: '2026-11-03',
+			avatar: '/img/site/avatars/avatar-15.jpg', uid: 'E44682', joinDate: '2026-11-03',
 			intro: '一个纠结的人，一个无聊的人，一个单纯喜欢神里绫华和minecraft的人。',
 			quote: '王手~神里流霜灭！'
 		},
 		{
 			name: '夏', id: 'AAndor', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-15.jpg', uid: 'E54589', joinDate: '2026-11-05',
+			avatar: '/img/site/avatars/avatar-16.jpg', uid: 'E54589', joinDate: '2026-11-05',
 			intro: '公会最佳苦力。',
 			quote: '小夏会一直盯着你看的。'
 		},
 		{
 			name: '西瓜', id: 'xifo', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-16.jpg', uid: 'E44682', joinDate: '2026-11-04',
+			avatar: '/img/site/avatars/avatar-17.jpg', uid: 'E44682', joinDate: '2026-11-04',
 			intro: '笨宝。',
 			quote: '这个人很懒，什么都没有说...'
 		},
@@ -444,6 +447,24 @@ const config = {
 			avatar: '/img/site/avatars/avatar-18.jpg', uid: 'E77215', joinDate: '2026-11-08',
 			intro: '咪是一只白色蓝眼猫猫啦，叫我晨夕，将会在铃兰长时间在线哦~',
 			quote: 'Ciallo～(∠・ω< )⌒☆ '
+		},
+		{
+			name: '小橘纸', id: 'Orange_xi', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-19.jpg', uid: 'E65047', joinDate: '2026-11-11',
+			intro: '嗯……温柔腼腆的宅一枚…',
+			quote: '给岁月以文明，给时光以生命。'
+		},
+		{
+			name: '懒风', id: 'Lazy_Wind', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-20.jpg', uid: 'E23318', joinDate: '2026-11-14',
+			intro: '不知道啊，就是很懒。',
+			quote: '这个人很懒，还没有个性签名哦~'
+		},
+		{
+			name: '小江南', id: 'Xiao_jiangnan001', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-21.jpg', uid: 'E47315', joinDate: '2026-11-15',
+			intro: '不是很喜欢说话（但是你要找我说话我就开始话痨咯！），会一点pvp，生电只懂皮毛qwq',
+			quote: '想吃个橡木蛋糕卷…'
 		}
 	],
 
@@ -474,6 +495,11 @@ const config = {
 		{
 			name: 'kk', id: 'kilven_killer', guild: '牢九门', title: '会长',
 			uid: 'D33862', color: '#7d6bc4', avatar: '/img/site/avatars/guest-1.jpg',
+			intro: ''
+		},
+		{
+			name: '鲨鱼猪', id: 'ashrk', guild: '', title: '会长',
+			uid: 'D86340', color: '#7d6bc4', avatar: '/img/site/avatars/guest-2.jpg',
 			intro: ''
 		}
 	],
