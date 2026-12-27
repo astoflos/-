@@ -28,7 +28,7 @@
         <h3>{{ m.name }}</h3>
         <p class="id">{{ m.id }}</p>
         <span class="uid">{{ m.uid }}</span>
-        <span v-if="deptLabel(m)" class="dept-tag">{{ deptLabel(m) }}</span>
+        <span v-if="elderLabel(m)" class="elder-tag">{{ elderLabel(m) }}</span>
         <em v-if="m.custom" class="custom-tag">新录入</em>
       </article>
     </div>
@@ -99,7 +99,7 @@
 
         <p class="id-intro" v-if="current.intro">{{ current.intro }}</p>
 
-        <p class="id-dept" v-if="deptLabel(current)">兼任：{{ deptLabel(current) }}</p>
+        <p class="id-elder" v-if="elderLabel(current)">身份：{{ elderLabel(current) }}</p>
 
         <blockquote class="id-quote" v-if="current.quote">
           <template v-for="(seg, i) in quoteParts(current.quote)" :key="i"><s v-if="seg.strike">{{ seg.text }}</s><template v-else>{{ seg.text }}</template></template>”
@@ -147,8 +147,8 @@ const current = ref(null)
 const custom = ref([])
 const snackText = ref('')
 const snackbar = ref(false)
-// 部门部长：{ [deptKey]: { leader, acting } }，用来在名片上标「兼任」
-const deptSettings = ref({})
+// 长老院：{ [seatKey]: { leader, acting } }，用来在名片上标「长老 / 代理长老」
+const elderSettings = ref({})
 
 /* 扑克牌堆叠 → 申请页 */
 const stacking = ref(false)
@@ -192,26 +192,30 @@ const isSelf = computed(() => {
 const canRemove = computed(() => canEdit.value && !!current.value && !!current.value.custom)
 
 onMounted(fetchMembers)
-onMounted(fetchDepartments)
+onMounted(fetchElders)
 
-async function fetchDepartments() {
+async function fetchElders() {
   try {
-    const res = await api.departments()
-    deptSettings.value = res.items || {}
+    const res = await api.elders()
+    elderSettings.value = res.items || {}
   } catch (e) {
-    deptSettings.value = {}
+    elderSettings.value = {}
   }
 }
 
-/** 这个人在哪个部门当部长（有的话），比如「组织部部长」 */
-function deptLabel(member) {
+/** 这个人在长老院的身份；比如「垂帘听政」「长老 · 内政」「代理长老 · 建设」 */
+function elderLabel(member) {
   if (!member || !member.id) return ''
-  const list = config.value.departments || []
+  const elders = config.value.elders || {}
   const hits = []
-  for (const d of list) {
-    const s = deptSettings.value[d.key]
+  const regent = elders.regent || {}
+  if (regent.id && String(regent.id).toLowerCase() === String(member.id).toLowerCase()) {
+    hits.push(regent.title || '垂帘听政')
+  }
+  for (const seat of elders.seats || []) {
+    const s = elderSettings.value[seat.key]
     if (s && s.leader && String(s.leader).toLowerCase() === String(member.id).toLowerCase()) {
-      hits.push(d.name + (s.acting ? '代理部长' : '部长'))
+      hits.push(seat.name + (s.acting ? '（代理）' : ''))
     }
   }
   return hits.join(' · ')
@@ -405,8 +409,8 @@ onBeforeUnmount(() => clearTimeout(stackTimer))
   color: #9a86c8;
 }
 
-/* 部门职务（和「公会部门」页联动） */
-.dept-tag {
+/* 长老院职务（和「长老院」页联动） */
+.elder-tag {
   display: inline-block;
   margin-top: 5px;
   margin-left: 4px;
@@ -418,7 +422,7 @@ onBeforeUnmount(() => clearTimeout(stackTimer))
   border-radius: 999px;
 }
 
-.id-dept {
+.id-elder {
   margin: 0 0 12px;
   padding: 8px 12px;
   font-size: 12px;

@@ -2,6 +2,7 @@
    极简模式页面生成器
    -----------------------------------------------------------------------------
    输入 src/config.js，输出一张纯黑白、无图片、无动画、无交互的静态信息页。
+   页面会只读拉取最新的长老任职、录入成员、额外领地和项目记录，读取失败时回退到静态配置。
    构建时由 scripts/build-minimal.js 写成 dist/minimal/index.html；
    开发时由 vite.config.js 里的中间件直接返回，所以 /minimal/ 也能本地预览。
    ============================================================================= */
@@ -111,11 +112,16 @@ function renderRecruit(config) {
 function renderMembers(config) {
   const members = config.members || []
   const guests = config.guests || []
+  const regent = (config.elders && config.elders.regent) || {}
 
   const memberHtml = members.map(m => {
     const meta = [m.id, m.uid, m.role, m.joinDate].filter(Boolean).map(v => `<span>${esc(v)}</span>`).join('')
-    return `<article class="person">
+    const regentTag = regent.id && String(regent.id).toLowerCase() === String(m.id).toLowerCase()
+      ? `<p class="meta">身份：${text(regent.title || '垂帘听政')}</p>`
+      : ''
+    return `<article class="person" data-person-id="${esc(m.id)}">
       <p class="person-line"><strong>${text(m.name)}</strong>${meta}</p>
+      ${regentTag}
       ${m.intro ? `<p>${esc(m.intro)}</p>` : ''}
       ${m.quote ? `<p class="quote">“${esc(m.quote)}”</p>` : ''}
     </article>`
@@ -143,9 +149,83 @@ function renderProjects(config) {
   const statusRows = status.map(s => [`<strong>${text(s.label)}</strong>`])
 
   return `
-    <p>项目申报用于记录公会成员要执行的项目：名称、参与成员、预算、所需材料与进度，完成后由会长确认。以下只保留类型与状态说明。</p>
+    <p>项目申报用于记录公会成员要执行的项目：名称、参与成员、预算、所需材料与进度，完成后由会长确认。以下保留项目类型和状态，并读取当前正在进行的项目记录。</p>
     ${types.length ? table(['类型', '说明'], typeRows) : ''}
     ${status.length ? table(['状态'], statusRows) : ''}
+    <h3>当前项目</h3>
+    <div id="minimal-projects"><p class="meta">正在读取项目记录……</p></div>
+  `
+}
+
+function renderElders(config) {
+  const elders = config.elders || {}
+  const regent = elders.regent || {}
+  const seats = elders.seats || []
+  return `
+    <p class="lead">${text(elders.subtitle || '垂帘听政 · 四位长老')}</p>
+    <p>${text(elders.intro)}</p>
+    <h3>垂帘听政</h3>
+    <p><strong>${text(regent.name || '楉夕')}</strong>（${text(regent.id || 'ruo_xiao_xi')}）</p>
+    <p>${text(regent.duty)}</p>
+    <h3>四位长老</h3>
+    <ul class="plain">
+      ${seats.map(seat => `<li><strong>${text(seat.name)}</strong>：${text(seat.duty)}<div class="elder-slot" data-elder-slot="${esc(seat.key)}"><p class="meta">任职：读取中……</p></div></li>`).join('')}
+    </ul>
+    <p class="meta">${text(elders.note)}</p>
+  `
+}
+
+function renderCompetition(config) {
+  const c = config.competition || {}
+  const signup = c.signup || {}
+  const list = (items, tag = 'ul') => `<${tag}>${(items || []).map(x => `<li>${esc(x)}</li>`).join('')}</${tag}>`
+  const highlights = (c.highlights || []).map(h => `<li><strong>${text(h.value)}</strong>${h.label ? ` — ${esc(h.label)}` : ''}</li>`).join('')
+  const rewards = (c.rewards || []).map(p => `<li><strong>${text(p.title)}</strong>：${text(p.value)}${p.note ? ` — ${esc(p.note)}` : ''}</li>`).join('')
+  const flow = (c.flow || []).map(f => `<li><strong>${text(f.step)} ${text(f.title)}</strong>：${text(f.text)}</li>`).join('')
+  const achievements = (c.achievements || []).map(a => `<li><strong>${text(a.name)}</strong>：${text(a.text)}</li>`).join('')
+  const faq = (c.faq || []).map(f => `<li><strong>${text(f.q)}</strong><br />${text(f.a)}</li>`).join('')
+  const signupSteps = (signup.steps || []).map(s => `<li>${esc(s)}</li>`).join('')
+
+  return `
+    <p class="lead">${text(c.subtitle)}</p>
+    <p>${text(c.intro)}</p>
+    <p>${text(c.announcement)}</p>
+    <p class="meta">状态：${text(c.status)} · 比赛时间：${text(c.date)} · 报名截止：${text(signup.deadline)}</p>
+
+    <h3>赛事速览</h3>
+    <ul>${highlights}</ul>
+
+    <h3>赛事奖励</h3>
+    <ul>${rewards}</ul>
+
+    <h3>赛制流程</h3>
+    <ul>${flow}</ul>
+
+    <h3>比赛规则</h3>
+    <h4>主赛</h4>
+    ${list(c.mainRules)}
+    <h4>败者组</h4>
+    ${list(c.loserRules)}
+    <h4>最终冠军战</h4>
+    ${list(c.finalRules)}
+
+    <h3>装备与道具</h3>
+    ${list(c.equipment)}
+
+    <h3>成就奖</h3>
+    <ul>${achievements}</ul>
+
+    <h3>通用规则与判罚</h3>
+    ${list(c.generalRules)}
+
+    <h3>报名方式</h3>
+    <p class="lead">${text(signup.priority)}</p>
+    <p>${text(signup.note)}</p>
+    <p>${text(signup.contact || '果果 QQ')}：${text(signup.qq)}${signup.formUrl ? ` · 报名表：<a href="${esc(signup.formUrl)}">${text(signup.formText || '打开报名表')}</a>` : ''}</p>
+    <ol>${signupSteps}</ol>
+
+    <h3>常见问题</h3>
+    <ul>${faq}</ul>
   `
 }
 
@@ -196,7 +276,7 @@ export function renderMinimalHtml(config) {
   const statement = (config.statement || []).map(line => `<p>${esc(line)}</p>`).join('')
   const siteUrl = config.siteUrl || 'https://eden-guild.top/'
 
-  // 和完整站点同一套分页顺序：首页 / 领地 / 招新 / 成员 / 项目 / 部门 / 关于
+  // 和完整站点同一套分页顺序：首页 / 领地 / 招新 / 成员 / 项目 / 长老院 / 关于 / 比赛报名
   const pageDefs = [
     {
       id: 'p1',
@@ -208,6 +288,8 @@ export function renderMinimalHtml(config) {
         ${renderFacts(config)}
         <h2>公会公告 <small>NOTICE</small></h2>
         ${renderNotices(config)}
+        <h2>公会寄语 <small>WORDS</small></h2>
+        <ul>${(config.typeWriterStrings || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
       `
     },
     {
@@ -217,6 +299,8 @@ export function renderMinimalHtml(config) {
         <h2>公会领地 <small>TERRITORY</small></h2>
         <p>以下指令仅作展示，需要在游戏内手动输入；本页不提供复制按钮。</p>
         ${renderTerritories(config, labels)}
+        <h3>页面新增的登记领地</h3>
+        <div id="minimal-extra-territories"><p class="meta">正在读取额外登记的领地……</p></div>
       `
     },
     {
@@ -233,6 +317,8 @@ export function renderMinimalHtml(config) {
       html: `
         <h2>成员名册 <small>MEMBERS</small></h2>
         ${renderMembers(config)}
+        <h3>页面录入的成员</h3>
+        <div id="minimal-extra-members"><p class="meta">正在读取页面录入的成员……</p></div>
       `
     },
     {
@@ -245,13 +331,10 @@ export function renderMinimalHtml(config) {
     },
     {
       id: 'p6',
-      title: '公会部门',
+      title: '长老院',
       html: `
-        <h2>公会部门 <small>DEPARTMENTS</small></h2>
-        <p>部长任命以完整站点为准，这里只保留部门职责。</p>
-        <ul class="plain">
-          ${(config.departments || []).map(d => `<li><strong>${text(d.name)}</strong>：${text(d.duty)}</li>`).join('')}
-        </ul>
+        <h2>长老院 <small>ELDERS</small></h2>
+        ${renderElders(config)}
       `
     },
     {
@@ -259,6 +342,16 @@ export function renderMinimalHtml(config) {
       title: '关于与规则',
       html: `
         <h2>关于与规则 <small>ABOUT &amp; RULES</small></h2>
+        <h3>公会印象</h3>
+        <p>白天各忙各的，晚上在主城碰头。有人在盖塔，有人在修机器，也有人只是坐在屋顶看云。</p>
+        <p>我们没什么宏大的目标，只是想把这片方块世界，过得像家一点。</p>
+        <ul class="plain">
+          <li>伊甸 · 某个下午</li>
+          <li>云上来客</li>
+          <li>夜航</li>
+          <li>旧塔</li>
+          <li>风来的方向</li>
+        </ul>
         <h3>公会守则</h3>
         <ol>${(config.rules || []).map(r => `<li>${esc(r)}</li>`).join('')}</ol>
         <h3>我们走过的路</h3>
@@ -266,6 +359,14 @@ export function renderMinimalHtml(config) {
         <h2>找到我们 <small>CONTACT</small></h2>
         ${renderContacts(config)}
         <p>${esc((config.join && config.join.note) || '')}</p>
+      `
+    },
+    {
+      id: 'p8',
+      title: '比赛报名',
+      html: `
+        <h2>${text((config.competition && config.competition.title) || '伊甸园首届有限制格斗大赛')} <small>COMPETITION</small></h2>
+        ${renderCompetition(config)}
       `
     }
   ]
@@ -350,6 +451,229 @@ export function renderMinimalHtml(config) {
 })();
 </script>`
 
+  const minimalData = {
+    members: (config.members || []).map(m => ({
+      id: m.id,
+      name: m.name,
+      role: m.role,
+      joinDate: m.joinDate
+    })),
+    seats: ((config.elders && config.elders.seats) || []).map(s => ({ key: s.key, name: s.name })),
+    projectTypes: config.projectTypes || [],
+    projectStatus: config.projectStatus || [],
+    territoryTypes: config.territoryTypes || [],
+    memberCount: memberCount,
+    territoryCount: territories.length
+  }
+
+  const runtimeScript = `
+<script>
+(function () {
+  var DATA = ${JSON.stringify(minimalData).replace(/</g, '\\u003c')};
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function load(path) {
+    return fetch(path, { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function () { return null; });
+  }
+
+  function labelOf(list, key, fallback) {
+    var hit = (list || []).find(function (x) { return x.key === key; });
+    return hit ? hit.label : (fallback || key || '');
+  }
+
+  function allMembers(extras) {
+    var seen = {};
+    return DATA.members.concat(extras || []).filter(function (m) {
+      if (!m || !m.id) return false;
+      var key = String(m.id).toLowerCase();
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+  }
+
+  function findMember(id, extras) {
+    var key = String(id || '').toLowerCase();
+    return allMembers(extras).find(function (m) { return String(m.id).toLowerCase() === key; }) || null;
+  }
+
+  function seatTags(id, settings) {
+    var key = String(id || '').toLowerCase();
+    var tags = [];
+    DATA.seats.forEach(function (seat) {
+      var s = settings && settings[seat.key];
+      if (s && s.leader && String(s.leader).toLowerCase() === key) {
+        tags.push(seat.name + (s.acting ? '（代理）' : ''));
+      }
+    });
+    return tags;
+  }
+
+  function addSeatTags(article, id, settings) {
+    var tags = seatTags(id, settings);
+    if (!tags.length) return;
+    article.insertBefore(el('p', 'meta', '长老院：' + tags.join(' · ')), article.children[1] || null);
+  }
+
+  function renderElderSlots(settings, extras) {
+    var slots = document.querySelectorAll('[data-elder-slot]');
+    Array.prototype.forEach.call(slots, function (slot) {
+      var key = slot.getAttribute('data-elder-slot');
+      var s = settings && settings[key];
+      slot.innerHTML = '';
+      if (!settings) {
+        slot.appendChild(el('p', 'meta', '任职信息暂时读取不到，以完整站点为准。'));
+        return;
+      }
+      if (!s || !s.leader) {
+        slot.appendChild(el('p', 'meta', '任职：待定'));
+        return;
+      }
+      var member = findMember(s.leader, extras);
+      var who = member ? member.name + '（' + member.id + '）' : s.leader;
+      slot.appendChild(el('p', 'meta', '任职：' + who + (s.acting ? ' · 代理长老' : ' · 长老')));
+    });
+  }
+
+  function renderExtraTerritories(items) {
+    var holder = document.getElementById('minimal-extra-territories');
+    if (!holder) return;
+    holder.innerHTML = '';
+    if (!items) {
+      holder.appendChild(el('p', 'meta', '暂时读取不到实时登记，以完整站点为准。'));
+      return;
+    }
+    if (!items.length) {
+      holder.appendChild(el('p', 'meta', '暂无额外登记的领地。'));
+      return;
+    }
+    items.forEach(function (t) {
+      var art = el('article', 'entry');
+      art.appendChild(el('p', 'meta', labelOf(DATA.territoryTypes, t.type) + ' · 主人：' + (t.owner || '—')));
+      art.appendChild(el('h3', '', t.cmd || '—'));
+      if (t.desc) art.appendChild(el('p', '', t.desc));
+      if (t.products) art.appendChild(el('p', 'meta', '产物：' + t.products));
+      var cmds = [];
+      if (Array.isArray(t.cmds) && t.cmds.length) {
+        t.cmds.forEach(function (c) { cmds.push('/ps ' + c.cmd + (c.label ? '（' + c.label + '）' : '')); });
+      } else if (t.cmd) {
+        cmds.push('/ps ' + t.cmd);
+      }
+      if (cmds.length) art.appendChild(el('p', 'meta', '指令：' + cmds.join(' / ')));
+      holder.appendChild(art);
+    });
+  }
+
+  function materialText(p) {
+    if (p.materialsNote === 'none') return '无';
+    if (p.materialsNote === 'todo') return '待补充';
+    if (Array.isArray(p.materials) && p.materials.length) {
+      return p.materials.map(function (m) {
+        return (m.name || '—') + (m.qty ? ' ' + m.qty : '');
+      }).join('、');
+    }
+    return '无';
+  }
+
+  function renderProjects(items) {
+    var holder = document.getElementById('minimal-projects');
+    if (!holder) return;
+    holder.innerHTML = '';
+    if (!items) {
+      holder.appendChild(el('p', 'meta', '暂时读取不到实时项目记录，以完整站点为准。'));
+      return;
+    }
+    if (!items.length) {
+      holder.appendChild(el('p', 'meta', '当前没有项目记录。'));
+      return;
+    }
+    items.forEach(function (p) {
+      var art = el('article', 'entry');
+      var meta = [labelOf(DATA.projectStatus, p.status), labelOf(DATA.projectTypes, p.type), p.startDate]
+        .filter(Boolean).join(' · ');
+      if (meta) art.appendChild(el('p', 'meta', meta));
+      art.appendChild(el('h3', '', p.name || '—'));
+      if (p.intro) art.appendChild(el('p', '', p.intro));
+      var info = [];
+      if (p.owner) info.push('项目执行：' + p.owner);
+      if (p.members) info.push('参与成员：' + p.members);
+      if (p.budget) info.push('预估财政：' + p.budget);
+      if (info.length) art.appendChild(el('p', 'meta', info.join(' · ')));
+      art.appendChild(el('p', 'meta', '所需材料：' + materialText(p)));
+      holder.appendChild(art);
+    });
+  }
+
+  function renderExtraMembers(extras, settings) {
+    var holder = document.getElementById('minimal-extra-members');
+    if (!holder) return;
+    holder.innerHTML = '';
+    if (!extras) {
+      holder.appendChild(el('p', 'meta', '暂时读取不到页面录入的成员，以完整站点为准。'));
+      return;
+    }
+    if (!extras.length) {
+      holder.appendChild(el('p', 'meta', '暂无页面录入的成员。'));
+      return;
+    }
+    extras.forEach(function (m) {
+      var art = el('article', 'person');
+      art.setAttribute('data-person-id', m.id || '');
+      var line = el('p', 'person-line');
+      line.appendChild(el('strong', '', m.name || '—'));
+      [m.id, m.uid, m.role, m.joinDate].filter(Boolean).forEach(function (v) {
+        line.appendChild(el('span', '', v));
+      });
+      art.appendChild(line);
+      if (m.intro) art.appendChild(el('p', '', m.intro));
+      if (m.quote) art.appendChild(el('p', 'quote', '“' + m.quote + '”'));
+      addSeatTags(art, m.id, settings);
+      holder.appendChild(art);
+    });
+  }
+
+  Promise.all([
+    load('/api/members'),
+    load('/api/territories'),
+    load('/api/projects'),
+    load('/api/elders')
+  ]).then(function (results) {
+    var extraMembers = results[0] && Array.isArray(results[0].items) ? results[0].items : null;
+    var extraTerritories = results[1] && Array.isArray(results[1].items) ? results[1].items : null;
+    var projects = results[2] && Array.isArray(results[2].items) ? results[2].items : null;
+    var elderSettings = results[3] && results[3].items && typeof results[3].items === 'object' ? results[3].items : null;
+
+    if (extraMembers) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-person-id]'), function (node) {
+        addSeatTags(node, node.getAttribute('data-person-id'), elderSettings || {});
+      });
+    }
+
+    renderExtraMembers(extraMembers, elderSettings || {});
+    renderExtraTerritories(extraTerritories);
+    renderProjects(projects);
+    renderElderSlots(elderSettings, extraMembers || []);
+
+    if (extraMembers) {
+      var memberCount = document.getElementById('minimal-member-count');
+      if (memberCount) memberCount.textContent = String(allMembers(extraMembers).length);
+    }
+    if (extraTerritories) {
+      var territoryCount = document.getElementById('minimal-territory-count');
+      if (territoryCount) territoryCount.textContent = String(DATA.territoryCount + extraTerritories.length);
+    }
+  });
+})();
+</script>`
+
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -411,6 +735,7 @@ export function renderMinimalHtml(config) {
   h2 { margin: 0 0 14px; padding-bottom: 5px; border-bottom: 1px solid #000; font-size: 20px; }
   h2 small { margin-left: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.16em; }
   h3 { margin: 20px 0 6px; font-size: 15px; }
+  h4 { margin: 14px 0 4px; font-size: 14px; }
   p { margin: 8px 0; }
   ul, ol { margin: 8px 0; padding-left: 1.4em; }
   li { margin: 4px 0; }
@@ -428,6 +753,7 @@ export function renderMinimalHtml(config) {
   .quote { margin-left: 1em; }
   .plain { padding-left: 0; list-style: none; }
   .plain li { padding-left: 1em; text-indent: -1em; }
+  .elder-slot { margin-top: 4px; text-indent: 0; }
   footer { margin-top: 48px; padding-top: 16px; border-top: 2px solid #000; font-size: 12.5px; }
   a { color: #000; text-decoration: underline; }
   @media (max-width: 640px) {
@@ -468,7 +794,7 @@ export function renderMinimalHtml(config) {
     <h1>${text(guild.name)}<span>${text(guild.en)}</span></h1>
     <p class="motto">${text(guild.motto)}</p>
     <p class="meta">${text(server.name)} · ${text(server.version)} · ${text(server.feature)} · 成立于 ${text(guild.founded)}</p>
-    <p class="meta">${memberCount} 位成员 · ${territories.length} 处登记领地 · ${buildingCount} 处公会建筑</p>
+    <p class="meta"><span id="minimal-member-count">${memberCount}</span> 位成员 · <span id="minimal-territory-count">${territories.length}</span> 处登记领地 · ${buildingCount} 处公会建筑</p>
   </header>
 
   ${pagerTop}
@@ -484,10 +810,12 @@ export function renderMinimalHtml(config) {
   <footer>
     ${statement}
     <p><a href="${esc(siteUrl)}">返回完整站点：${esc(siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></p>
+    <p>本站由公会成员维护 · 与服务器官方无关</p>
     <p>本页为极简模式：没有图片、动画和色彩，只保留文字信息与分页导航。</p>
   </footer>
 </main>
 ${pagerScript}
+${runtimeScript}
 </body>
 </html>
 `

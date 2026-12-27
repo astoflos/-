@@ -48,8 +48,8 @@ export const api = {
   finishProject: id => request('/projects?id=' + encodeURIComponent(id) + '&finish=1', { method: 'POST' }),
   deleteProject: id => request('/projects?id=' + encodeURIComponent(id), { method: 'DELETE' }),
 
-  departments: () => request('/departments'),
-  setDepartmentLeader: (id, leader, acting) => request('/departments?id=' + encodeURIComponent(id), {
+  elders: () => request('/elders'),
+  setElder: (id, leader, acting) => request('/elders?id=' + encodeURIComponent(id), {
     method: 'PATCH',
     body: JSON.stringify({ leader, acting })
   })

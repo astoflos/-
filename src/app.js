@@ -10,7 +10,7 @@ import PageTerritory from './components/pages/PageTerritory.vue'
 import PageRecruit from './components/pages/PageRecruit.vue'
 import PageMembers from './components/pages/PageMembers.vue'
 import PageProjects from './components/pages/PageProjects.vue'
-import PageDepartments from './components/pages/PageDepartments.vue'
+import PageElders from './components/pages/PageElders.vue'
 import PageAbout from './components/pages/PageAbout.vue'
 // 比赛页：活动结束后删除下面这一行、components 里的 PageCompetition，
 // 再按 config.js 顶部注释删除比赛配置即可。
@@ -34,7 +34,7 @@ export default {
     PageRecruit,
     PageMembers,
     PageProjects,
-    PageDepartments,
+    PageElders,
     PageAbout,
     // 活动结束后删除这一行
     PageCompetition

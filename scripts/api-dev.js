@@ -11,7 +11,7 @@ import territories from '../api/territories.js'
 import members from '../api/members.js'
 import recovery from '../api/recovery.js'
 import projects from '../api/projects.js'
-import departments from '../api/departments.js'
+import elders from '../api/elders.js'
 
 const routes = {
   'POST /register': register,
@@ -31,8 +31,8 @@ const routes = {
   'POST /projects': projects,
   'PATCH /projects': projects,
   'DELETE /projects': projects,
-  'GET /departments': departments,
-  'PATCH /departments': departments
+  'GET /elders': elders,
+  'PATCH /elders': elders
 }
 
 function readRaw(req) {

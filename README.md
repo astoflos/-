@@ -23,7 +23,8 @@ npm run preview    # 预览构建结果（预览模式下没有 /api，注册登
 | --- | --- |
 | 公会名、口号、简介 | `guild` |
 | 服务器名称 / 版本 / 特色 | `server` |
-| 会长、副会长 | `leaders` |
+| 会长 | `leaders` |
+| 长老院（垂帘听政 / 四位长老） | `elders` |
 | QQ 群号、联系方式 | `contacts` |
 | 公告 | `notices`（新的放最前面） |
 | 领地 | `territories`（有注释，照着复制一行） |
@@ -33,7 +34,7 @@ npm run preview    # 预览构建结果（预览模式下没有 /api，注册登
 | 守则、里程碑 | `rules` / `milestones` |
 | 音乐 | `music`（Meting 接口 + 关键词，`autoplay` 控制自动播放） |
 | 极简模式入口 | `minimal.url`（默认 `/minimal/`，以后绑了二级域名可改成完整地址） |
-| 格斗大赛页面 / 报名 / 奖励 | `competition`（`competition.signup.formUrl` 填报名表链接；留空则引导加群报名） |
+| 格斗大赛页面 / 报名 / 奖励 | `competition`（`competition.signup.formUrl` 可填报名表链接；留空显示果果 QQ） |
 | 入会问卷二维码 | `.join.form.qr`，图片在 `public/img/site/join-qr.jpg` |
 | 公会口令（可选） | `auth.guildCode` |
 
@@ -47,11 +48,13 @@ npm run preview    # 预览构建结果（预览模式下没有 /api，注册登
 
 侧栏 logo 下方有一个「极简」按钮，默认打开 `/minimal/`；手机端这个按钮会变成左下角的悬浮键：
 
-- 整页只有黑、白两色，没有图片、动画和色彩；除了「分页导航」之外，没有登录、音乐、搜索、筛选、弹窗、复制等功能；
-- 内容仍然来自 `src/config.js`，并按完整站点的顺序分成 7 页：首页 / 领地 / 招新 / 成员 / 项目 / 部门 / 关于；
+- 整页只有黑、白两色，没有图片、动画和色彩；除了「分页导航」和只读的数据读取外，没有登录、音乐、搜索、筛选、弹窗、复制等功能；
+- 内容仍然来自 `src/config.js`，并按完整站点的顺序分成 8 页：首页 / 领地 / 招新 / 成员 / 项目 / 长老院 / 关于 / 比赛报名；
 - 分页导航在页面顶部和底部，支持上一页 / 下一页、页内目录和浏览器前进后退（地址栏会变成 `#p2` 这样的分页锚点）；
 - 页面保留极简排版：宋体正文、原来的字号 / 行高 / 段间距，没有卡片、圆角和装饰；
-- 页面是构建时生成的一个静态 HTML 文件（只带分页用的一小段内联脚本）：
+- 会只读读取最新的长老任职、页面录入成员、额外领地和项目记录，自动补进对应页面；读取失败时保留配置里的静态内容；
+- 比赛报名页的内容会同步生成到极简页（公告、速览、奖励、流程、规则、装备、成就、通用规则、报名方式、FAQ）；
+- 页面是构建时生成的静态 HTML（分页和内联脚本只用于翻页与只读补数据）：
   `scripts/minimal-page.js` 负责渲染，`scripts/build-minimal.js` 负责写入
   `dist/minimal/index.html`，`npm run build` 会自动执行；
 - 本地 `npm run dev` 时，`/minimal/` 由 Vite 中间件直接返回，改完 `config.js` 刷新即可看到；
@@ -172,23 +175,16 @@ npm run preview    # 预览构建结果（预览模式下没有 /api，注册登
   项目申报现在用的是 `banner-04`，想换直接改 `banners.projects` 的路径；
 - 图片建议 1600px 宽以上、横向构图，页面里按 `cover` 裁。
 
-## 公会部门
+## 长老院
 
-八个部门写在 `config.js` 的 `departments` 里（管理 / 组织 / 科技 / 后勤 / 财政 / 外交 / 战争 / 建筑），
-每个部门有固定的职责说明，部长则由页面指定。
+2026-12-27 起取消部门与副会长制度，改为「垂帘听政 + 四位长老」：
 
-- 每张卡片右半边是从透明渐渐显出来的一张图（`public/img/site/departments/dept-01` ~ `dept-11`，
-  前 8 张已经分给八个部门，剩下的留作以后加部门），右侧还有一条部门色的「书签边」，
-  颜色写在每个部门的 `tint` 里；
-- 点部门卡片进入部门页：卡片会先「拉长」成详情卡的大小（一层影子做 FLIP），再淡入真正的内容；
-  同时画面中间飘出一句打字机效果的问候，停一会儿后自己淡掉。
-  问候语 = `greet` + 「XX部欢迎你」；登录状态下会自动接「，亲爱的昵称。」，
-  昵称从名册里按游戏 ID 找，找不到就用登录名。每个部门的开场白写在 `greet` 字段里；
-- 部门页现在只有一句「这里什么都没有」，以后放项目/成员/公告；
-- **任命部长**：只有 `auth.memberAdmins` 里的人（默认 guoguo / ruo_xi）能在卡片上点「任命部长」；
-  人选从成员名册里挑（按游戏 ID 对应），可以勾「代理」；不选人就等于撤掉部长；
-- **和成员名册联动**：被任命的人，成员卡片和名片上会多一个「XX部部长 / XX部代理部长」的标签；
-- 部长设置存在 KV 的 `eden:departments`，只记「哪个部门是谁 + 是否代理」。
+- 垂帘听政固定由楉夕（`ruo_xiao_xi`）担任，不参与轮换；
+- 四位长老席位写在 `config.js` 的 `elders.seats` 里（内政 / 建设 / 财政 / 外交），属于选举任命制；
+- 长老当前任职存在 KV 的 `eden:elders`，由 `auth.memberAdmins`（默认 `guoguo` / `ruo_xi`）在「长老院」页面任免，可以勾「代理」；不选人即撤掉；
+- 任免走 `api/elders.js`：`GET /api/elders` 读取，`PATCH /api/elders?id=xxx` 修改；
+- 被任命的人会在成员名册和名片上显示「长老 / 代理长老」，楉夕显示「垂帘听政」；
+- 极简模式的长老院页会只读拉取当前任职，自动补上姓名。旧的 `api/departments.js` / `PageDepartments.vue` 已移除。
 
 ## 成员名册 & 特邀嘉宾
 
@@ -224,6 +220,8 @@ api/logout.js      退出
 api/me.js          当前登录状态
 api/territories.js 领地登记（GET 列表 / POST 新增 / DELETE 删除）
 api/members.js     成员录入（GET 列表 / POST 新增 / DELETE 删除）
+api/projects.js    项目申报
+api/elders.js      长老院任免（GET 列表 / PATCH 任命或撤职）
 api/recovery.js    恢复码设置（GET 状态 / POST 设置 / DELETE 清除）
 api/_kv.js         存储层（有 KV 环境变量时走 Upstash REST，本地开发回落 JSON 文件）
 api/_auth.js       会话、Cookie、密码哈希

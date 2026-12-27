@@ -63,7 +63,7 @@ const config = {
 		members: '/img/site/members.jpg',
 		// 项目申报用的是 public/img/site/banners/ 里的图，剩下的几张留作以后换
 		projects: '/img/site/banners/banner-04.jpg',
-		departments: '/img/site/banners/banner-03.jpg',
+		elders: '/img/site/banners/banner-03.jpg',
 		about: '/img/site/about.jpg',
 		competition: '/img/site/banners/banner-05.jpg'
 	},
@@ -97,7 +97,7 @@ const config = {
 		{ key: 'recruit', label: '招新福利', icon: 'mdi-gift-outline' },
 		{ key: 'members', label: '成员名册', icon: 'mdi-account-group-outline' },
 		{ key: 'projects', label: '项目申报', icon: 'mdi-clipboard-list-outline' },
-		{ key: 'departments', label: '公会部门', icon: 'mdi-office-building-outline' },
+		{ key: 'elders', label: '长老院', icon: 'mdi-account-star-outline' },
 		{ key: 'about', label: '关于与规则', icon: 'mdi-book-open-variant' },
 		// 活动结束后删掉下面这一行，比赛页面入口就会消失
 		{ key: 'competition', label: '比赛报名', icon: 'mdi-sword-cross' }
@@ -110,7 +110,7 @@ const config = {
 		recruit: '伊甸园初遇礼 · 满足要求即可申请',
 		members: '最好的宝子们',
 		projects: '想盖点什么、想造台机器，先在这儿报一笔',
-		departments: '八个部门，各管一摊事',
+		elders: '垂帘听政 · 四位长老 · 选举任命',
 		about: '公会简介、守则，还有我们一起走过的路',
 		competition: '全程 4 人混战 · 胜者晋级 · 败者组再战 · BO3 冠军战'
 	},
@@ -196,61 +196,29 @@ const config = {
 		{ key: 'done', label: '已完成' }
 	],
 
-	// ================= 公会部门 =================
-	// 部门是固定的，部长在页面上由 guoguo / ruo_xi 指定，存在 KV 里。
-	// 部长只能从成员名册里挑（按游戏 ID 对应），名册改这里也跟着走。
-	// image / tint：卡片右边那块渐显的图和书签色，图在 public/img/site/departments/
-	// greet：点开部门时飘出来的那句开场白（后面会自动接「XX部欢迎你」）
-	departments: [
-		{
-			key: 'manage', name: '管理部', tint: '#7a66d6',
-			image: '/img/site/departments/dept-01.jpg',
-			greet: '政通人和，海晏河清。',
-			duty: '统筹公会日常，协调各部门，重大事项由管理部发起并落地，也负责对外代表公会。'
+	// ================= 长老院 =================
+	// 2026-12-27 起取消部门与副会长制度，改为「垂帘听政 + 四位长老」。
+	// 垂帘听政固定由楉夕（ruo_xiao_xi）担任，不参与轮换。
+	// 四位长老由成员选举 / 管理员任命，当前任职存在 KV 的 eden:elders；
+	// 只有 auth.memberAdmins 里的账号（默认 guoguo / ruo_xi）能在「长老院」页面任免。
+	elders: {
+		title: '长老院',
+		subtitle: '垂帘听政 · 长老',
+		intro: '为适应公会日益发展的需求，取消部门制度，公会日常事务由长老分工协理，重大事项提交长老院商议。',
+		note: '长老职位直接任命；任期一月，任命时可标记为代理长老。',
+		regent: {
+			id: 'ruo_xiao_xi',
+			name: '楉夕',
+			title: '垂帘听政',
+			duty: '常设席位，不参与轮换。负责监督长老院议事、重大事项最终裁定。'
 		},
-		{
-			key: 'org', name: '组织部', tint: '#e58fb6',
-			image: '/img/site/departments/dept-02.jpg',
-			greet: '来人即缘，留下即家。',
-			duty: '负责人事管理与招纳新人：新人接待、入会流程、名册维护，以及成员去留的记录。'
-		},
-		{
-			key: 'tech', name: '科技部', tint: '#6fd0bd',
-			image: '/img/site/departments/dept-03.jpg',
-			greet: '万物皆可自动化。',
-			duty: '粘液科技、生电与红石设施的设计、建造和维护，也负责给成员做技术答疑。'
-		},
-		{
-			key: 'logistics', name: '后勤部', tint: '#f0a868',
-			image: '/img/site/departments/dept-04.jpg',
-			greet: '兵马未动，粮草先行。',
-			duty: '物资仓管、公共设施维护，开荒和活动前的物资准备、场地收拾。'
-		},
-		{
-			key: 'finance', name: '财政部', tint: '#f2c46a',
-			image: '/img/site/departments/dept-05.jpg',
-			greet: '一分一厘，皆有来处。',
-			duty: '公会资金收支、项目预算的审批与结算，定期公布账目。'
-		},
-		{
-			key: 'foreign', name: '外交部', tint: '#86c3ff',
-			image: '/img/site/departments/dept-06.jpg',
-			greet: '海内存知己，天涯若比邻。',
-			duty: '与其他公会、服务器的联络，活动合作与对外交流，维护公会形象。'
-		},
-		{
-			key: 'war', name: '战争部', tint: '#c05a7a',
-			image: '/img/site/departments/dept-07.jpg',
-			greet: '守土有责，寸土不让。',
-			duty: 'PVP 与守备，处理冲突和纠纷，活动期间的安全保障。'
-		},
-		{
-			key: 'build', name: '建筑部', tint: '#b7a6ff',
-			image: '/img/site/departments/dept-08.jpg',
-			greet: '千仞高塔，始于垒土。',
-			duty: '公会建筑的设计与施工：公共建筑和活动场地的规划、取材与落地。'
-		}
-	],
+		seats: [
+			{ key: 'elder-1', name: '长老 · 青龙', duty: '待定。', tint: '#7a66d6' },
+			{ key: 'elder-2', name: '长老 · 白虎', duty: '待定', tint: '#6fd0bd' },
+			{ key: 'elder-3', name: '长老 · 朱雀', duty: '待定', tint: '#f2c46a' },
+			{ key: 'elder-4', name: '长老 · 玄武', duty: '待定', tint: '#86c3ff' }
+		]
+	},
 
 	// ================= 招新 =================
 	recruit: {
@@ -437,7 +405,7 @@ const config = {
 		},
 		{
 			name: '西瓜', id: 'xifo', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-17.jpg', uid: 'E44682', joinDate: '2026-11-04',
+			avatar: '/img/site/avatars/avatar-17.jpg', uid: 'E84212', joinDate: '2026-11-04',
 			intro: '笨宝。',
 			quote: '这个人很懒，什么都没有说...'
 		},
@@ -464,6 +432,42 @@ const config = {
 			avatar: '/img/site/avatars/avatar-21.jpg', uid: 'E47315', joinDate: '2026-11-15',
 			intro: '不是很喜欢说话（但是你要找我说话我就开始话痨咯！），会一点pvp，生电只懂皮毛qwq',
 			quote: '想吃个橡木蛋糕卷…'
+		},
+		{
+			name: '喜多酱', id: 'whisper', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-22.jpg', uid: 'E22981', joinDate: '2026-11-21',
+			intro: '我是喜多，不希望被叫郁代',
+			quote: '喜多酱天下第一！'
+		},
+		{
+			name: '月月猫', id: 'XiaoYi_ya', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-23.jpg', uid: 'E17623', joinDate: '2026-11-25',
+			intro: '一个笨蛋喵',
+			quote: '不要迫害猫娘喵~'
+		},
+		{
+			name: '泡泡', id: 'Klerd', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-24.jpg', uid: 'E75211', joinDate: '2026-11-26',
+			intro: '略懂一些基础的好学小伙',
+			quote: '不是！我全收集怎么又炸了？！！'
+		},
+		{
+			name: '墨璃', id: 'jiangli', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-1.jpg', uid: 'E84619', joinDate: '2026-11-29',
+			intro: '略带抽象反应迟钝喜欢发呆',
+			quote: '在寂静的紫色海洋里，等待一场不期而遇的浪漫，或者是岁月沉淀的安宁'
+		},
+		{
+			name: '刻园', id: 'keyuanbuwan', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-2.jpg', uid: 'E37643', joinDate: '2026-12-02',
+			intro: '愚钝无知而好吃懒做并贪生怕死的闲散成员',
+			quote: '我们是对方特别的人'
+		},
+		{
+			name: 'zrz', id: 'ZRzlCCx', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-3.jpg', uid: 'E68361', joinDate: '2026-12-26',
+			intro: '一个人',
+			quote: '这个人很懒，什么都没有说...'
 		}
 	],
 
@@ -517,7 +521,8 @@ const config = {
 		{ date: '2026.09.17', title: '伊甸园成立', text: '几位常驻铃兰花圃的玩家凑在一起，公会正式挂牌。' },
 		{ date: '2026.10.01', title: '主城落成', text: '「伊甸园Eden」主城建成，公会开始有了自己的样子。' },
 		{ date: '2026.10.07', title: '工业区投产', text: '粘液科技工业区上线，熔炉组、刷铁机陆续运转。' },
-		{ date: '2026.10.26', title: '公会主页上线', text: '领地、招新、成员名册整理成站，欢迎常来看看。' }
+		{ date: '2026.10.26', title: '公会主页上线', text: '领地、招新、成员名册整理成站，欢迎常来看看。' },
+		{ date: '2026.12.27', title: '管理结构改革', text: '公会副会长与部门制度取消，采用长老制度，首届四位长老任职。' }
 	],
 
 	// ================= 账号 / 登录 =================
@@ -659,7 +664,7 @@ const config = {
 	// 走 Meting 接口取网易云歌单。默认取「伊甸微光」里 GuoGuo 的歌（两首）。
 	// 想换歌：改 keyword（搜索词）或 artist（作者过滤），limit 是保留几首。
 	music: {
-		enable: true,
+		enable: false,
 		//点开屏进入时会立刻起播；如果被浏览器拦截，会在下一次点击/按键时自动补播。
 		autoplay: true,
 		api: 'https://api.i-meto.com/meting/api',
