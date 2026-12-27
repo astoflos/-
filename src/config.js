@@ -197,7 +197,7 @@ const config = {
 	],
 
 	// ================= 长老院 =================
-	// 2026-12-27 起取消部门与副会长制度，改为「垂帘听政 + 四位长老」。
+	// 2026-12-27 起取消部门与副会长制度，改为「垂帘听政 + 长老」。
 	// 垂帘听政固定由楉夕（ruo_xiao_xi）担任，不参与轮换。
 	// 四位长老由成员选举 / 管理员任命，当前任职存在 KV 的 eden:elders；
 	// 只有 auth.memberAdmins 里的账号（默认 guoguo / ruo_xi）能在「长老院」页面任免。
@@ -213,7 +213,7 @@ const config = {
 			duty: '常设席位，不参与轮换。负责监督长老院议事、重大事项最终裁定。'
 		},
 		seats: [
-			{ key: 'elder-1', name: '长老 · 青龙', duty: '待定。', tint: '#7a66d6' },
+			{ key: 'elder-1', name: '长老 · 青龙', duty: '待定', tint: '#7a66d6' },
 			{ key: 'elder-2', name: '长老 · 白虎', duty: '待定', tint: '#6fd0bd' },
 			{ key: 'elder-3', name: '长老 · 朱雀', duty: '待定', tint: '#f2c46a' },
 			{ key: 'elder-4', name: '长老 · 玄武', duty: '待定', tint: '#86c3ff' }
