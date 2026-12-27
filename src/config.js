@@ -382,90 +382,96 @@ const config = {
 		{
 			name: '楉夕', id: 'ruo_xiao_xi', role: '成员', color: '#c9b471',
 			avatar: '/img/site/avatars/avatar-13.jpg', uid: 'E92331', joinDate: '2026-10-04',
-			intro: '楉曦的妹妹——还是姐姐？。',
+			intro: '楉曦的妹妹——还是姐姐？',
 			quote: '效率至上，我就是最优解。'
 		},
 		{
+			name: '懒鱼', id: 'lazyfish2010', role: '成员', color: '#c9b471',
+			avatar: '/img/site/avatars/avatar-13.jpg', uid: 'E32371', joinDate: '2026-10-15',
+			intro: '就是懒鱼。',
+			quote: '这个人很懒，什么都没有说...'
+		},
+		{
 			name: 'ff', id: 'ffesyu', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-14.jpg', uid: 'E27652', joinDate: '2026-11-04',
+			avatar: '/img/site/avatars/avatar-15.jpg', uid: 'E27652', joinDate: '2026-11-04',
 			intro: '很悠闲，成天瞎逛，不知道干啥，有好玩事喊我一个。',
 			quote: '最彩笔。'
 		},
 		{
 			name: '小樱花', id: 'Ayaka', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-15.jpg', uid: 'E44682', joinDate: '2026-11-03',
+			avatar: '/img/site/avatars/avatar-16.jpg', uid: 'E44682', joinDate: '2026-11-03',
 			intro: '一个纠结的人，一个无聊的人，一个单纯喜欢神里绫华和minecraft的人。',
 			quote: '王手~神里流霜灭！'
 		},
 		{
 			name: '夏', id: 'AAndor', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-16.jpg', uid: 'E54589', joinDate: '2026-11-05',
+			avatar: '/img/site/avatars/avatar-17.jpg', uid: 'E54589', joinDate: '2026-11-05',
 			intro: '公会最佳苦力。',
 			quote: '小夏会一直盯着你看的。'
 		},
 		{
 			name: '西瓜', id: 'xifo', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-17.jpg', uid: 'E84212', joinDate: '2026-11-04',
+			avatar: '/img/site/avatars/avatar-18.jpg', uid: 'E84212', joinDate: '2026-11-04',
 			intro: '笨宝。',
 			quote: '这个人很懒，什么都没有说...'
 		},
 		{
 			name: '猫猫', id: 'Fur_CenXi', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-18.jpg', uid: 'E77215', joinDate: '2026-11-08',
+			avatar: '/img/site/avatars/avatar-19.jpg', uid: 'E77215', joinDate: '2026-11-08',
 			intro: '咪是一只白色蓝眼猫猫啦，叫我晨夕，将会在铃兰长时间在线哦~',
 			quote: 'Ciallo～(∠・ω< )⌒☆ '
 		},
 		{
 			name: '小橘纸', id: 'Orange_xi', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-19.jpg', uid: 'E65047', joinDate: '2026-11-11',
+			avatar: '/img/site/avatars/avatar-20.jpg', uid: 'E65047', joinDate: '2026-11-11',
 			intro: '嗯……温柔腼腆的宅一枚…',
 			quote: '给岁月以文明，给时光以生命。'
 		},
 		{
 			name: '懒风', id: 'Lazy_Wind', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-20.jpg', uid: 'E23318', joinDate: '2026-11-14',
+			avatar: '/img/site/avatars/avatar-21.jpg', uid: 'E23318', joinDate: '2026-11-14',
 			intro: '不知道啊，就是很懒。',
 			quote: '这个人很懒，还没有个性签名哦~'
 		},
 		{
 			name: '小江南', id: 'Xiao_jiangnan001', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-21.jpg', uid: 'E47315', joinDate: '2026-11-15',
+			avatar: '/img/site/avatars/avatar-22.jpg', uid: 'E47315', joinDate: '2026-11-15',
 			intro: '不是很喜欢说话（但是你要找我说话我就开始话痨咯！），会一点pvp，生电只懂皮毛qwq',
 			quote: '想吃个橡木蛋糕卷…'
 		},
 		{
 			name: '喜多酱', id: 'whisper', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-22.jpg', uid: 'E22981', joinDate: '2026-11-21',
+			avatar: '/img/site/avatars/avatar-23.jpg', uid: 'E22981', joinDate: '2026-11-21',
 			intro: '我是喜多，不希望被叫郁代',
 			quote: '喜多酱天下第一！'
 		},
 		{
 			name: '月月猫', id: 'XiaoYi_ya', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-23.jpg', uid: 'E17623', joinDate: '2026-11-25',
+			avatar: '/img/site/avatars/avatar-24.jpg', uid: 'E17623', joinDate: '2026-11-25',
 			intro: '一个笨蛋喵',
 			quote: '不要迫害猫娘喵~'
 		},
 		{
 			name: '泡泡', id: 'Klerd', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-24.jpg', uid: 'E75211', joinDate: '2026-11-26',
+			avatar: '/img/site/avatars/avatar-1.jpg', uid: 'E75211', joinDate: '2026-11-26',
 			intro: '略懂一些基础的好学小伙',
 			quote: '不是！我全收集怎么又炸了？！！'
 		},
 		{
 			name: '墨璃', id: 'jiangli', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-1.jpg', uid: 'E84619', joinDate: '2026-11-29',
+			avatar: '/img/site/avatars/avatar-2.jpg', uid: 'E84619', joinDate: '2026-11-29',
 			intro: '略带抽象反应迟钝喜欢发呆',
 			quote: '在寂静的紫色海洋里，等待一场不期而遇的浪漫，或者是岁月沉淀的安宁'
 		},
 		{
 			name: '刻园', id: 'keyuanbuwan', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-2.jpg', uid: 'E37643', joinDate: '2026-12-02',
+			avatar: '/img/site/avatars/avatar-3.jpg', uid: 'E37643', joinDate: '2026-12-02',
 			intro: '愚钝无知而好吃懒做并贪生怕死的闲散成员',
 			quote: '我们是对方特别的人'
 		},
 		{
 			name: 'zrz', id: 'ZRzlCCx', role: '成员', color: '#c9b471',
-			avatar: '/img/site/avatars/avatar-3.jpg', uid: 'E68361', joinDate: '2026-12-26',
+			avatar: '/img/site/avatars/avatar-4.jpg', uid: 'E68361', joinDate: '2026-12-26',
 			intro: '一个人',
 			quote: '这个人很懒，什么都没有说...'
 		}
